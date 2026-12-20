@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Pong</title>
+<style>
+  body { margin: 0; min-height: 100vh; background: #0c0c1c; color: #b4b4c8;
+         font-family: Arial, sans-serif; display: flex; flex-direction: column;
+         align-items: center; justify-content: center; }
+  h1   { color: #fff; letter-spacing: 6px; margin: 10px 0; }
+  canvas { width: 640px; height: 480px; border: 2px solid #33335a;
+           image-rendering: pixelated; outline: none;
+           touch-action: none; max-width: 100vw; height: auto; aspect-ratio: 4 / 3; }
+  p    { margin: 12px 0; }
+</style>
+</head>
+<body>
+<h1>PONG</h1>
+<canvas id="canvas" width="640" height="480" tabindex="-1"
+        oncontextmenu="event.preventDefault()"></canvas>
+<p>W / S, стрелки, мышь или палец — ракетка &nbsp;·&nbsp; ПРОБЕЛ — начать &nbsp;·&nbsp; ESC — выход</p>
+<!-- Рисует только SDL3 (код на C). Здесь лишь говорим, какой canvas использовать. -->
+<script>
+  var Module = { canvas: document.getElementById('canvas') };
+  // Чтобы стрелки и пробел не прокручивали страницу
+  window.addEventListener('keydown', function (e) {
+    if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(e.key) >= 0) e.preventDefault();
+  });
+</script>
+{{{ SCRIPT }}}
+</body>
+</html>
